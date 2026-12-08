@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DoubleClick</string>
+    <string name="service_label">DoubleClick screen lock</string>
+    <string name="service_description">Lets DoubleClick lock your screen when you open the app (for example with Quick Tap). It does not read anything on your screen, does not watch what you do, and has no internet access.</string>
+    <string name="enable_service">Turn on \"DoubleClick screen lock\" in Accessibility, then try again.</string>
+</resources>
