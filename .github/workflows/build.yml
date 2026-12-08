@@ -14,7 +14,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses SHA-256 object IDs. actions/checkout initialises a
+      # SHA-1 repository and can't fetch them, so check out by hand instead.
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" \
+            fetch -q --no-tags --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            "+$GITHUB_SHA:refs/remotes/origin/build"
+          git checkout -q --detach "$GITHUB_SHA"
+          git log -1 --oneline
 
       - uses: actions/setup-java@v4
         with:
