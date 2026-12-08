@@ -8,3 +8,6 @@ captures/
 *.apk
 *.keystore
 *.jks
+
+# Public debug key so CI builds can be installed over each other. Not secret.
+!app/debug.keystore

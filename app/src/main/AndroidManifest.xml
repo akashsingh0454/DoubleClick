@@ -3,6 +3,14 @@
 
     <!-- No permissions requested. The app never touches the network. -->
 
+    <!-- Needed to find out which app is the home screen (Android 11+ package visibility). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
