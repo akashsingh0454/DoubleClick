@@ -15,7 +15,7 @@ the DoubleClick app icon.
 
 ## Install
 
-1. Download `app-debug.apk` from the [latest release](../../releases/latest) and open it on your phone.
+1. Download `DoubleClick.apk` from the [latest release](../../releases/latest) and open it on your phone.
    Allow installing from that source when Android asks.
 2. **Allow restricted settings:** Android 13+ blocks the next step for apps installed outside the
    Play Store. Go to Settings → Accessibility → (Downloaded apps) → **DoubleClick screen lock** and tap it once
