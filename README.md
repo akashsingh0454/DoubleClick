@@ -40,18 +40,23 @@ app includes one. It can't read what's on your screen
 - **Home-screen double tap:** the service keeps a 1×1 pixel invisible window and asks Android to tell
   it when a touch starts *outside* that window. Android only says that a touch started, never where or
   on what. The service also gets "window changed" events, which name the app in front, so it only counts
-  taps while your home screen app is in front. Two touches within the system double-tap time
-  (about 300 ms) lock the phone.
+  taps while your home screen app is in front. A double tap only counts when it stands alone:
+  a pause of at least 0.5 s before it, two touches within the system double-tap time (about
+  300 ms), then no touch for 0.4 s. Fast typing is a stream of taps, so it doesn't count. The
+  phone locks 0.4 s after your second tap.
 - **Opening the app** (from Quick Tap or the icon) starts an invisible screen that asks the service to
   lock, then closes.
 
-The whole app is two short files:
-[`LockService.kt`](app/src/main/java/io/github/doubleclick/LockService.kt) and
+The whole app is three short files:
+[`LockService.kt`](app/src/main/java/io/github/doubleclick/LockService.kt),
+[`DoubleTapDetector.kt`](app/src/main/java/io/github/doubleclick/DoubleTapDetector.kt) and
 [`LockActivity.kt`](app/src/main/java/io/github/doubleclick/LockActivity.kt).
 
 ## Notes
 
 - Because Android doesn't say where you tapped, quickly tapping a home-screen widget twice also locks.
+- Typing on the home screen (for example in its search bar) won't lock, with one exception: after
+  a pause, a two-letter word typed quickly and then another pause can look exactly like a double tap.
 - Some battery savers stop accessibility services. If locking stops working, turn the service off and on again.
 - Updating: builds are signed with the public debug key in `app/debug.keystore`, so a new APK installs
   over the old one. Version 1.0 used a random key: uninstall it before installing a newer version.
