@@ -12,8 +12,8 @@ android {
         // GLOBAL_ACTION_LOCK_SCREEN needs Android 9 (API 28).
         minSdk = 28
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
 
     signingConfigs {
@@ -44,4 +44,8 @@ android {
     }
 }
 
-// No dependencies on purpose: no ads, no analytics, no network, no libraries.
+// No app dependencies on purpose: no ads, no analytics, no network, no libraries.
+// JUnit is only used by the unit tests on the build machine; it isn't part of the app.
+dependencies {
+    testImplementation("junit:junit:4.13.2")
+}
