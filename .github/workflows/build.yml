@@ -47,8 +47,12 @@ jobs:
           name: DoubleClick-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
 
+      - name: Name the APK for the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: cp app/build/outputs/apk/debug/app-debug.apk DoubleClick.apk
+
       - name: Attach APK to release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: app/build/outputs/apk/debug/app-debug.apk
+          files: DoubleClick.apk
